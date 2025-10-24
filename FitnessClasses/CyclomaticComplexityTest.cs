@@ -1,4 +1,5 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using FitnessTests.Models;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System;
 using System.Collections.Generic;
@@ -10,8 +11,13 @@ namespace FitnessTests.FitnessClasses
 {
     public class CyclomaticComplexityTest : IFitnessTest
     {
-        public FitnessResult Run(SyntaxTree tree, SemanticModel model)
+        public FitnessResult Run(SyntaxTree tree, SemanticModel model, int? thresholdDepth = null)
         {
+            if (!thresholdDepth.HasValue)
+            {
+                thresholdDepth = 10; // Default threshold
+            }
+
             var methods = tree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>();
             int complexity = 0;
 
@@ -30,7 +36,7 @@ namespace FitnessTests.FitnessClasses
             return new FitnessResult
             {
                 TestName = "Cyclomatic Complexity",
-                Passed = complexity <= 10,
+                Passed = complexity <= thresholdDepth,
                 Details = $"Total complexity: {complexity}"
             };
         }

@@ -8,11 +8,11 @@ FitnessTests is a static code analysis tool that measures code quality and compl
 
 ## Features
 
-The project implements three core fitness tests:
+The project implements three core fitness tests with configurable thresholds:
 
 ### 1. Cyclomatic Complexity Test
 - **Purpose**: Measures the complexity of code by counting decision points
-- **Threshold**: Passes when total complexity ? 10
+- **Default Threshold**: 10 (configurable)
 - **Analyzes**: 
   - If statements
   - For/While loops
@@ -22,14 +22,14 @@ The project implements three core fitness tests:
 
 ### 2. Big O Complexity Test
 - **Purpose**: Identifies potentially inefficient nested loop structures
-- **Threshold**: Passes when no nested loops are detected
+- **Threshold**: No nested loops allowed (not configurable)
 - **Analyzes**: 
   - For loop nesting levels
   - Performance implications of nested iterations
 
 ### 3. Inheritance Depth Test
 - **Purpose**: Ensures inheritance hierarchies remain manageable
-- **Threshold**: Passes when inheritance depth ? 3 levels
+- **Default Threshold**: 3 levels (configurable)
 - **Analyzes**: 
   - Class inheritance chains
   - Deep inheritance anti-patterns
@@ -79,9 +79,12 @@ var tree = CSharpSyntaxTree.ParseText(code);
 var compilation = CSharpCompilation.Create("Test").AddSyntaxTrees(tree);
 var model = compilation.GetSemanticModel(tree);
 
-// Run a fitness test
+// Run a fitness test with default threshold (recommended)
 var test = new CyclomaticComplexityTest();
 var result = test.Run(tree, model);
+
+// Run a fitness test with custom threshold
+var resultCustom = test.Run(tree, model, thresholdDepth: 15);
 
 // Check results
 Console.WriteLine($"Test: {result.TestName}");
@@ -89,13 +92,61 @@ Console.WriteLine($"Passed: {result.Passed}");
 Console.WriteLine($"Details: {result.Details}");
 ```
 
-## Test Results
+## API Reference
 
-All fitness tests return a `FitnessResult` object containing:
+### IFitnessTest Interface
 
-- **TestName**: Descriptive name of the test
-- **Passed**: Boolean indicating if code meets quality threshold
-- **Details**: Additional information about the analysis results
+```csharp
+public interface IFitnessTest
+{
+    FitnessResult Run(SyntaxTree tree, SemanticModel model, int? thresholdDepth = null);
+}
+```
+
+**Parameters:**
+- `tree`: The C# syntax tree to analyze
+- `model`: The semantic model for the syntax tree
+- `thresholdDepth`: Optional threshold value (uses sensible default if not specified)
+
+**Default Thresholds:**
+- `CyclomaticComplexityTest`: 10
+- `InheritanceTest`: 3
+- `BigOTest`: N/A (threshold not applicable)
+
+### FitnessResult Class
+
+```csharp
+public class FitnessResult
+{
+    public string TestName { get; set; }    // Name of the fitness test
+    public bool Passed { get; set; }        // Whether the code passed the test
+    public string Details { get; set; }     // Additional details about the result
+}
+```
+
+## Test Coverage
+
+The project includes comprehensive unit tests with 14 test cases covering:
+
+### Cyclomatic Complexity Tests (4 tests)
+- Simple code (should pass)
+- Complex code (should fail with default threshold)
+- Complex code with higher custom threshold (should pass)
+- Simple code with very low threshold (should fail)
+
+### Big O Complexity Tests (4 tests)
+- Single loop (should pass)
+- Nested loops (should fail)
+- Multiple independent loops (should pass)
+- No loops (should pass)
+
+### Inheritance Depth Tests (6 tests)
+- Low inheritance depth (should pass)
+- High inheritance depth (should fail with default threshold)
+- High depth with custom higher threshold (should pass)
+- Low depth with custom lower threshold (should fail)
+- No inheritance (should pass)
+- Single level inheritance (should pass)
 
 ## Building and Running Tests
 
@@ -117,7 +168,7 @@ dotnet test
 
 ### Cyclomatic Complexity
 
-**Simple Code (Passes)**:
+**Simple Code (Passes with default threshold)**:
 ```csharp
 class Test {
     void Run() {
@@ -126,7 +177,7 @@ class Test {
 }
 ```
 
-**Complex Code (Fails)**:
+**Complex Code (Fails with default threshold of 10)**:
 ```csharp
 class Test {
     void Run() {
@@ -142,6 +193,38 @@ class Test {
     }
 }
 ```
+
+### API Usage Examples
+
+```csharp
+// Use default thresholds (recommended for most cases)
+var result1 = test.Run(tree, model);
+
+// Use custom threshold with named parameter
+var result2 = test.Run(tree, model, thresholdDepth: 15);
+
+// All tests use the same interface
+var cyclomaticTest = new CyclomaticComplexityTest();
+var inheritanceTest = new InheritanceTest();
+var bigOTest = new BigOTest();
+
+var results = new[] {
+    cyclomaticTest.Run(tree, model),        // Uses default threshold of 10
+    inheritanceTest.Run(tree, model),       // Uses default threshold of 3
+    bigOTest.Run(tree, model)               // Threshold not used
+};
+```
+
+## Design Decisions
+
+### Why Null Instead of 0 for Default Threshold?
+
+We chose `null` as the default value for `thresholdDepth` rather than `0` because:
+
+1. **Semantic Clarity**: `null` explicitly means "use the test's default behavior"
+2. **Meaningful Defaults**: Each test can define its own sensible default (e.g., 10 for complexity, 3 for inheritance)
+3. **Flexibility**: Tests that don't use thresholds (like BigOTest) can ignore the parameter
+4. **Avoiding Invalid States**: A threshold of `0` would make most tests always fail inappropriately
 
 ## Contributing
 
@@ -162,4 +245,4 @@ This project is open source. See the repository for license details.
 
 ---
 
-*FitnessTests helps maintain code quality by providing automated analysis of common code complexity and maintainability metrics.*
+*FitnessTests helps maintain code quality by providing automated analysis of common code complexity and maintainability metrics with configurable thresholds for different project requirements.*

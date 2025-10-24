@@ -1,4 +1,5 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using FitnessTests.Models;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System;
 using System.Collections.Generic;
@@ -10,8 +11,12 @@ namespace FitnessTests.FitnessClasses
 {
     public class InheritanceTest : IFitnessTest
     {
-        public FitnessResult Run(SyntaxTree tree, SemanticModel model)
+        public FitnessResult Run(SyntaxTree tree, SemanticModel model, int? thresholdDepth = null)
         {
+            if(!thresholdDepth.HasValue)
+            {
+                thresholdDepth = 3; // Default threshold
+            }
             var classes = tree.GetRoot().DescendantNodes().OfType<ClassDeclarationSyntax>();
             int maxDepth = 0;
 
@@ -31,7 +36,7 @@ namespace FitnessTests.FitnessClasses
             return new FitnessResult
             {
                 TestName = "Inheritance Depth",
-                Passed = maxDepth <= 3,
+                Passed = maxDepth <= thresholdDepth.Value,
                 Details = $"Max inheritance depth: {maxDepth}"
             };
         }

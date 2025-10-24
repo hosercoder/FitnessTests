@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FitnessTests.FitnessClasses
+namespace FitnessTests.Models
 {
     public class FitnessResult
     {

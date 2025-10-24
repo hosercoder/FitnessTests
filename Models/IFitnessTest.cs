@@ -5,11 +5,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FitnessTests.FitnessClasses
+namespace FitnessTests.Models
 {
     public interface IFitnessTest
     {
-        FitnessResult Run(SyntaxTree tree, SemanticModel model);
+        FitnessResult Run(SyntaxTree tree, SemanticModel model, int? thresholdDepth = null);
     }
-
 }
