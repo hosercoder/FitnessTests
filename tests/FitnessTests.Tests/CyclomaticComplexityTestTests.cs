@@ -20,7 +20,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new CyclomaticComplexityTest();
-            var result = test.Run(tree, model); // No need to pass null explicitly
+            var result = test.Run("Test", tree, model); // No need to pass null explicitly
 
             Assert.True(result.Passed);
         }
@@ -48,7 +48,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new CyclomaticComplexityTest();
-            var result = test.Run(tree, model); // No need to pass null explicitly
+            var result = test.Run("Test", tree, model); // No need to pass null explicitly
 
             Assert.False(result.Passed);
         }
@@ -76,7 +76,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new CyclomaticComplexityTest();
-            var result = test.Run(tree, model, thresholdDepth: 20); // Named parameter for clarity
+            var result = test.Run("Test", tree, model, thresholdDepth: 20); // Named parameter for clarity
 
             Assert.True(result.Passed);
         }
@@ -96,7 +96,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new CyclomaticComplexityTest();
-            var result = test.Run(tree, model, thresholdDepth: 0); // Named parameter for clarity
+            var result = test.Run("Test", tree, model, thresholdDepth: 0); // Named parameter for clarity
 
             Assert.False(result.Passed);
         }

@@ -14,11 +14,12 @@ namespace FitnessTests.CodeAnalysis
         /// <summary>
         /// Runs the Big O complexity test on the provided code.
         /// </summary>
+        /// <param name="testName">The name to use for this test instance</param>
         /// <param name="tree">The C# syntax tree to analyze</param>
         /// <param name="model">The semantic model for the syntax tree</param>
         /// <param name="thresholdDepth">Threshold as BigOComplexity enum value (default: O(n) = 3)</param>
         /// <returns>A FitnessResult indicating if complexity exceeds threshold</returns>
-        public FitnessResult Run(SyntaxTree tree, SemanticModel model, int? thresholdDepth = null)
+        public FitnessResult Run(string testName, SyntaxTree tree, SemanticModel model, int? thresholdDepth = null)
         {
             // Default threshold is O(n) if not specified - this maintains backward compatibility
             var maxAllowedComplexity = (BigOComplexity)(thresholdDepth ?? (int)BigOComplexity.ON);
@@ -34,7 +35,7 @@ namespace FitnessTests.CodeAnalysis
 
             return new FitnessResult
             {
-                TestName = "Big O Complexity Analysis",
+                TestName = testName ?? "Big O Complexity Analysis",
                 Passed = overallPassed,
                 Details = details
             };

@@ -18,7 +18,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new InheritanceTest();
-            var result = test.Run(tree, model); // Use default threshold of 3
+            var result = test.Run("Test", tree, model); // Use default threshold of 3
 
             Assert.True(result.Passed);
         }
@@ -38,7 +38,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new InheritanceTest();
-            var result = test.Run(tree, model); // Use default threshold of 3
+            var result = test.Run("Test", tree, model); // Use default threshold of 3
 
             Assert.False(result.Passed);
         }
@@ -58,7 +58,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new InheritanceTest();
-            var result = test.Run(tree, model, thresholdDepth: 5); // Use higher threshold
+            var result = test.Run("Test", tree, model, thresholdDepth: 5); // Use higher threshold
 
             Assert.True(result.Passed);
         }
@@ -76,7 +76,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new InheritanceTest();
-            var result = test.Run(tree, model, thresholdDepth: 1); // Use lower threshold
+            var result = test.Run("Test", tree, model, thresholdDepth: 1); // Use lower threshold
 
             Assert.False(result.Passed);
         }
@@ -94,7 +94,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new InheritanceTest();
-            var result = test.Run(tree, model);
+            var result = test.Run("Test", tree, model);
 
             Assert.True(result.Passed);
         }
@@ -111,7 +111,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new InheritanceTest();
-            var result = test.Run(tree, model);
+            var result = test.Run("Test", tree, model);
 
             Assert.True(result.Passed);
         }

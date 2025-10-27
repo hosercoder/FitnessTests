@@ -14,11 +14,12 @@ namespace FitnessTests.CodeAnalysis
         /// <summary>
         /// Runs the inheritance depth test on the provided code.
         /// </summary>
+        /// <param name="testName">The name to use for this test instance</param>
         /// <param name="tree">The C# syntax tree to analyze</param>
         /// <param name="model">The semantic model for the syntax tree</param>
         /// <param name="thresholdDepth">Optional inheritance depth threshold (default: 3)</param>
         /// <returns>A FitnessResult indicating if inheritance depth is within acceptable limits</returns>
-        public FitnessResult Run(SyntaxTree tree, SemanticModel model, int? thresholdDepth = null)
+        public FitnessResult Run(string testName, SyntaxTree tree, SemanticModel model, int? thresholdDepth = null)
         {
             if (!thresholdDepth.HasValue)
             {
@@ -43,7 +44,7 @@ namespace FitnessTests.CodeAnalysis
 
             return new FitnessResult
             {
-                TestName = "Inheritance Depth",
+                TestName = testName ?? "Inheritance Depth",
                 Passed = maxDepth <= thresholdDepth.Value,
                 Details = $"Max inheritance depth: {maxDepth}, Threshold: {thresholdDepth}"
             };

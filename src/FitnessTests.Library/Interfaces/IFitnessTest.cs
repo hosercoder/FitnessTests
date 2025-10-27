@@ -15,6 +15,6 @@ namespace FitnessTests.Library.Interfaces
         /// <param name="model">The semantic model for the syntax tree</param>
         /// <param name="thresholdDepth">Optional threshold value (uses sensible default if not specified)</param>
         /// <returns>A FitnessResult containing test results</returns>
-        FitnessResult Run(SyntaxTree tree, SemanticModel model, int? thresholdDepth = null);
+        FitnessResult Run(string testName, SyntaxTree tree, SemanticModel model, int? thresholdDepth = null);
     }
 }

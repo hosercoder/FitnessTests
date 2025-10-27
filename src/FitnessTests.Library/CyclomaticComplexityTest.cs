@@ -14,11 +14,12 @@ namespace FitnessTests.CodeAnalysis
         /// <summary>
         /// Runs the cyclomatic complexity test on the provided code.
         /// </summary>
+        /// <param name="testName">The name to use for this test instance</param>
         /// <param name="tree">The C# syntax tree to analyze</param>
         /// <param name="model">The semantic model for the syntax tree</param>
         /// <param name="thresholdDepth">Optional complexity threshold (default: 10)</param>
         /// <returns>A FitnessResult indicating if complexity is within acceptable limits</returns>
-        public FitnessResult Run(SyntaxTree tree, SemanticModel model, int? thresholdDepth = null)
+        public FitnessResult Run(string testName, SyntaxTree tree, SemanticModel model, int? thresholdDepth = null)
         {
             if (!thresholdDepth.HasValue)
             {
@@ -42,7 +43,7 @@ namespace FitnessTests.CodeAnalysis
 
             return new FitnessResult
             {
-                TestName = "Cyclomatic Complexity",
+                TestName = testName ?? "Cyclomatic Complexity",
                 Passed = complexity <= thresholdDepth,
                 Details = $"Total complexity: {complexity}, Threshold: {thresholdDepth}"
             };

@@ -21,7 +21,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new BigOTest();
-            var result = test.Run(tree, model); // Uses default O(n) threshold
+            var result = test.Run("Test", tree, model); // Uses default O(n) threshold
 
             Assert.True(result.Passed);
             Assert.Contains("Time Complexity: O(n)", result.Details);
@@ -45,7 +45,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new BigOTest();
-            var result = test.Run(tree, model);
+            var result = test.Run("Test", tree, model);
 
             Assert.False(result.Passed);
             Assert.Contains("Time Complexity: O(n²)", result.Details);
@@ -70,7 +70,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new BigOTest();
-            var result = test.Run(tree, model);
+            var result = test.Run("Test", tree, model);
 
             Assert.True(result.Passed);
             Assert.Contains("Time Complexity: O(n)", result.Details);
@@ -90,7 +90,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new BigOTest();
-            var result = test.Run(tree, model);
+            var result = test.Run("Test", tree, model);
 
             Assert.True(result.Passed);
             Assert.Contains("Time Complexity: O(1)", result.Details);
@@ -114,7 +114,7 @@ namespace FitnessTests.Tests
             var test = new BigOTest();
             
             // Set threshold to O(1) - should fail for O(n) code
-            var result = test.Run(tree, model, (int)BigOComplexity.O1);
+            var result = test.Run("Test", tree, model, (int)BigOComplexity.O1);
 
             Assert.False(result.Passed);
             Assert.Contains("Threshold: O(1)", result.Details);
@@ -135,7 +135,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new BigOTest();
-            var result = test.Run(tree, model);
+            var result = test.Run("Test", tree, model);
 
             Assert.False(result.Passed); // Should fail due to exponential complexity
             Assert.Contains("Has Recursion: True", result.Details);
@@ -162,7 +162,7 @@ namespace FitnessTests.Tests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new BigOTest();
-            var result = test.Run(tree, model);
+            var result = test.Run("Test", tree, model);
 
             Assert.False(result.Passed);
             Assert.Contains("Time Complexity: O(n³)", result.Details);
@@ -187,7 +187,7 @@ namespace FitnessTests.Tests
 
             var test = new BigOTest();
             // Use O(n) threshold since both time and space are O(n)
-            var result = test.Run(tree, model, (int)BigOComplexity.ON);
+            var result = test.Run("Test", tree, model, (int)BigOComplexity.ON);
 
             Assert.True(result.Passed); // Should pass with O(n) threshold
             Assert.Contains("Space Complexity: O(n)", result.Details);
@@ -214,7 +214,7 @@ namespace FitnessTests.Tests
             var test = new BigOTest();
             
             // Set threshold to O(n²) - should pass for O(n²) code
-            var result = test.Run(tree, model, (int)BigOComplexity.ON2);
+            var result = test.Run("Test", tree, model, (int)BigOComplexity.ON2);
 
             Assert.True(result.Passed);
             Assert.Contains("Threshold: O(n²)", result.Details);
