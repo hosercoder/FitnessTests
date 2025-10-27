@@ -39,13 +39,13 @@ namespace FitnessTests.CodeAnalysis
         /// <param name="cyclomaticThreshold">Optional cyclomatic complexity threshold</param>
         /// <param name="inheritanceThreshold">Optional inheritance depth threshold</param>
         /// <returns>A collection of FitnessResult objects</returns>
-        public IEnumerable<FitnessResult> AnalyzeCode(string code, int? cyclomaticThreshold = null, int? inheritanceThreshold = null)
+        public IEnumerable<FitnessResult> AnalyzeCode(string testName, string code, int? cyclomaticThreshold = null, int? inheritanceThreshold = null)
         {
             var tree = CSharpSyntaxTree.ParseText(code);
             var compilation = CSharpCompilation.Create("Analysis").AddSyntaxTrees(tree);
             var model = compilation.GetSemanticModel(tree);
 
-            return AnalyzeSyntaxTree(tree, model, cyclomaticThreshold, inheritanceThreshold);
+            return AnalyzeSyntaxTree(testName, tree, model, cyclomaticThreshold, inheritanceThreshold);
         }
 
         /// <summary>
@@ -56,16 +56,16 @@ namespace FitnessTests.CodeAnalysis
         /// <param name="cyclomaticThreshold">Optional cyclomatic complexity threshold</param>
         /// <param name="inheritanceThreshold">Optional inheritance depth threshold</param>
         /// <returns>A collection of FitnessResult objects</returns>
-        public IEnumerable<FitnessResult> AnalyzeSyntaxTree(SyntaxTree tree, SemanticModel model, int? cyclomaticThreshold = null, int? inheritanceThreshold = null)
+        private IEnumerable<FitnessResult> AnalyzeSyntaxTree(string testName, SyntaxTree tree, SemanticModel model, int? cyclomaticThreshold = null, int? inheritanceThreshold = null)
         {
             var results = new List<FitnessResult>();
 
             foreach (var test in _tests)
             {
                 int? threshold = GetThresholdForTest(test, cyclomaticThreshold, inheritanceThreshold);
-                string testName = GetTestName(test);
+                string tn = testName + GetTestName(test);
 
-                results.Add(test.Run(testName, tree, model, threshold));
+                results.Add(test.Run(tn, tree, model, threshold));
             }
 
             return results;
@@ -87,8 +87,7 @@ namespace FitnessTests.CodeAnalysis
 
             foreach (var result in resultList)
             {
-                var status = result.Passed ? "? PASS" : "? FAIL";
-                summary += $"{status} - {result.TestName}: {result.Details}\n";
+                summary += $"{result.Passed} - {result.TestName}: {result.Details}\n";
             }
 
             return summary;
@@ -107,7 +106,7 @@ namespace FitnessTests.CodeAnalysis
         /// Gets the names of all discovered fitness tests.
         /// </summary>
         /// <returns>A collection of test names</returns>
-        public IEnumerable<string> GetTestNames()
+        private IEnumerable<string> GetTestNames()
         {
             return _tests.Select(GetTestName);
         }

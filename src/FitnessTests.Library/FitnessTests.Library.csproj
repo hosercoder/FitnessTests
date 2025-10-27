@@ -9,7 +9,7 @@
     
     <!-- NuGet Package Metadata -->
     <PackageId>FitnessTests.CodeAnalysis</PackageId>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Authors>HoserCoder</Authors>
     <Company>HoserCoder</Company>
     <Description>A .NET 8 code quality analyzer that evaluates C# code against various fitness metrics using Roslyn syntax analysis. Includes tests for cyclomatic complexity, inheritance depth, and Big O complexity detection.</Description>
