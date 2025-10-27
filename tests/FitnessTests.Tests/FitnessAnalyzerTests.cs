@@ -1,4 +1,4 @@
-using FitnessTests.CodeAnalysis;
+﻿using FitnessTests.CodeAnalysis;
 using FitnessTests.Library.Interfaces;
 using Microsoft.CodeAnalysis.CSharp;
 
@@ -17,7 +17,7 @@ namespace FitnessTests.Tests
         }";
 
             var analyzer = new FitnessAnalyzer();
-            var results = analyzer.AnalyzeCode(code).ToList();
+            var results = analyzer.AnalyzeCode("test", code).ToList();
 
             Assert.Equal(3, results.Count);
             Assert.All(results, result => Assert.True(result.Passed));
@@ -34,11 +34,11 @@ namespace FitnessTests.Tests
         }";
 
             var analyzer = new FitnessAnalyzer();
-            var results = analyzer.AnalyzeCode(code);
+            var results = analyzer.AnalyzeCode("test", code);
             var summary = FitnessAnalyzer.GetSummary(results);
 
             Assert.Contains("3/3 tests passed", summary);
-            Assert.Contains("PASS", summary); // Look for PASS text (works with both ? and ?)
+            Assert.Contains("PASS", summary); // Look for PASS text (works with both ✅ and ?)
         }
 
         [Fact]
@@ -54,10 +54,10 @@ namespace FitnessTests.Tests
         }";
 
             var analyzer = new FitnessAnalyzer();
-            var results = analyzer.AnalyzeCode(code, cyclomaticThreshold: 20).ToList();
+            var results = analyzer.AnalyzeCode("test", code, cyclomaticThreshold: 20).ToList();
 
             // Should pass with higher threshold
-            var complexityResult = results.First(r => r.TestName == "Cyclomatic Complexity");
+            var complexityResult = results.First(r => r.TestName == "test_Cyclomatic Complexity");
             Assert.True(complexityResult.Passed);
         }
 
@@ -98,7 +98,7 @@ namespace FitnessTests.Tests
         }";
 
             // Act
-            var results = analyzer.AnalyzeCode(code).ToList();
+            var results = analyzer.AnalyzeCode("test", code).ToList();
 
             // Assert
             Assert.Empty(results);

@@ -63,7 +63,7 @@ namespace FitnessTests.CodeAnalysis
             foreach (var test in _tests)
             {
                 int? threshold = GetThresholdForTest(test, cyclomaticThreshold, inheritanceThreshold);
-                string tn = testName + GetTestName(test);
+                string tn = testName + "_" + GetTestName(test);
 
                 results.Add(test.Run(tn, tree, model, threshold));
             }
@@ -106,7 +106,7 @@ namespace FitnessTests.CodeAnalysis
         /// Gets the names of all discovered fitness tests.
         /// </summary>
         /// <returns>A collection of test names</returns>
-        private IEnumerable<string> GetTestNames()
+        public IEnumerable<string> GetTestNames()
         {
             return _tests.Select(GetTestName);
         }
