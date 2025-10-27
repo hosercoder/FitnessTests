@@ -1,16 +1,23 @@
-﻿using FitnessTests.Models;
+using FitnessTests.Library.Interfaces;
+using FitnessTests.Library.Models;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace FitnessTests.FitnessClasses
+namespace FitnessTests.CodeAnalysis
 {
+    /// <summary>
+    /// Analyzes cyclomatic complexity by counting decision points in methods.
+    /// Default threshold is 10, which is considered a reasonable upper limit for method complexity.
+    /// </summary>
     public class CyclomaticComplexityTest : IFitnessTest
     {
+        /// <summary>
+        /// Runs the cyclomatic complexity test on the provided code.
+        /// </summary>
+        /// <param name="tree">The C# syntax tree to analyze</param>
+        /// <param name="model">The semantic model for the syntax tree</param>
+        /// <param name="thresholdDepth">Optional complexity threshold (default: 10)</param>
+        /// <returns>A FitnessResult indicating if complexity is within acceptable limits</returns>
         public FitnessResult Run(SyntaxTree tree, SemanticModel model, int? thresholdDepth = null)
         {
             if (!thresholdDepth.HasValue)
@@ -37,9 +44,8 @@ namespace FitnessTests.FitnessClasses
             {
                 TestName = "Cyclomatic Complexity",
                 Passed = complexity <= thresholdDepth,
-                Details = $"Total complexity: {complexity}"
+                Details = $"Total complexity: {complexity}, Threshold: {thresholdDepth}"
             };
         }
     }
-
 }

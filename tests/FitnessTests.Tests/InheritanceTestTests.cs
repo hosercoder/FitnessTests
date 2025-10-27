@@ -1,12 +1,7 @@
-﻿using FitnessTests.FitnessClasses;
+using FitnessTests.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace FitnessTests.FitnessTests
+namespace FitnessTests.Tests
 {
     public class InheritanceTestTests
     {
@@ -23,7 +18,7 @@ namespace FitnessTests.FitnessTests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new InheritanceTest();
-            var result = test.Run(tree, model, null); // Use default threshold of 3
+            var result = test.Run(tree, model); // Use default threshold of 3
 
             Assert.True(result.Passed);
         }
@@ -43,7 +38,7 @@ namespace FitnessTests.FitnessTests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new InheritanceTest();
-            var result = test.Run(tree, model, null); // Use default threshold of 3
+            var result = test.Run(tree, model); // Use default threshold of 3
 
             Assert.False(result.Passed);
         }
@@ -63,7 +58,7 @@ namespace FitnessTests.FitnessTests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new InheritanceTest();
-            var result = test.Run(tree, model, 5); // Use higher threshold
+            var result = test.Run(tree, model, thresholdDepth: 5); // Use higher threshold
 
             Assert.True(result.Passed);
         }
@@ -81,7 +76,7 @@ namespace FitnessTests.FitnessTests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new InheritanceTest();
-            var result = test.Run(tree, model, 1); // Use lower threshold
+            var result = test.Run(tree, model, thresholdDepth: 1); // Use lower threshold
 
             Assert.False(result.Passed);
         }
@@ -99,7 +94,7 @@ namespace FitnessTests.FitnessTests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new InheritanceTest();
-            var result = test.Run(tree, model, null);
+            var result = test.Run(tree, model);
 
             Assert.True(result.Passed);
         }
@@ -116,7 +111,7 @@ namespace FitnessTests.FitnessTests
             var model = compilation.GetSemanticModel(tree);
 
             var test = new InheritanceTest();
-            var result = test.Run(tree, model, null);
+            var result = test.Run(tree, model);
 
             Assert.True(result.Passed);
         }

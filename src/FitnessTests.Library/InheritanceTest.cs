@@ -1,22 +1,30 @@
-﻿using FitnessTests.Models;
+using FitnessTests.Library.Interfaces;
+using FitnessTests.Library.Models;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace FitnessTests.FitnessClasses
+namespace FitnessTests.CodeAnalysis
 {
+    /// <summary>
+    /// Analyzes inheritance depth to prevent overly deep inheritance hierarchies.
+    /// Default threshold is 3 levels, which follows object-oriented design best practices.
+    /// </summary>
     public class InheritanceTest : IFitnessTest
     {
+        /// <summary>
+        /// Runs the inheritance depth test on the provided code.
+        /// </summary>
+        /// <param name="tree">The C# syntax tree to analyze</param>
+        /// <param name="model">The semantic model for the syntax tree</param>
+        /// <param name="thresholdDepth">Optional inheritance depth threshold (default: 3)</param>
+        /// <returns>A FitnessResult indicating if inheritance depth is within acceptable limits</returns>
         public FitnessResult Run(SyntaxTree tree, SemanticModel model, int? thresholdDepth = null)
         {
-            if(!thresholdDepth.HasValue)
+            if (!thresholdDepth.HasValue)
             {
                 thresholdDepth = 3; // Default threshold
             }
+
             var classes = tree.GetRoot().DescendantNodes().OfType<ClassDeclarationSyntax>();
             int maxDepth = 0;
 
@@ -37,9 +45,8 @@ namespace FitnessTests.FitnessClasses
             {
                 TestName = "Inheritance Depth",
                 Passed = maxDepth <= thresholdDepth.Value,
-                Details = $"Max inheritance depth: {maxDepth}"
+                Details = $"Max inheritance depth: {maxDepth}, Threshold: {thresholdDepth}"
             };
         }
     }
-
 }

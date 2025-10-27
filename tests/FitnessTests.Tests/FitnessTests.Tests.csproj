@@ -21,4 +21,8 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\FitnessTests.Library\FitnessTests.Library.csproj" />
+  </ItemGroup>
+
 </Project>
